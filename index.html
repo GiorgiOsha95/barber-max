@@ -1,11 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ka">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta
-			name="description"
-			content="Barber Max — стрижка, борода и уход. Запись по телефону или WhatsApp." />
+		<meta name="description" content="" id="meta-description" />
 		<title>Barber Max</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +22,6 @@
 			:root {
 				--bg: #1a1a1c;
 				--surface: #242428;
-				--surface-2: #2e2e33;
 				--border: #3a3a40;
 				--text: #f2f0ec;
 				--muted: #9a9690;
@@ -57,6 +54,47 @@
 			img {
 				display: block;
 				max-width: 100%;
+			}
+
+			/* ── Language switcher ── */
+			.lang-switch {
+				position: fixed;
+				top: 0.75rem;
+				right: 0.75rem;
+				z-index: 200;
+				display: flex;
+				gap: 2px;
+				padding: 3px;
+				background: rgba(26, 26, 28, 0.88);
+				backdrop-filter: blur(12px);
+				-webkit-backdrop-filter: blur(12px);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+			}
+
+			.lang-switch button {
+				padding: 0.35rem 0.55rem;
+				border: none;
+				border-radius: 5px;
+				background: transparent;
+				color: var(--muted);
+				font-family: inherit;
+				font-size: 0.7rem;
+				font-weight: 600;
+				letter-spacing: 0.05em;
+				cursor: pointer;
+				transition:
+					background 0.15s,
+					color 0.15s;
+			}
+
+			.lang-switch button:hover {
+				color: var(--text);
+			}
+
+			.lang-switch button.is-active {
+				background: var(--tan);
+				color: #1a1410;
 			}
 
 			/* ── Hero ── */
@@ -157,7 +195,6 @@
 				height: 18px;
 			}
 
-			/* ── Sections ── */
 			.section {
 				padding: 2rem 1.25rem;
 				max-width: 480px;
@@ -181,7 +218,6 @@
 				margin-bottom: 1.25rem;
 			}
 
-			/* ── Hours ── */
 			.hours {
 				display: flex;
 				align-items: center;
@@ -223,7 +259,6 @@
 				margin-top: 0.1rem;
 			}
 
-			/* ── Price list ── */
 			.prices {
 				background: var(--surface);
 				border: 1px solid var(--border);
@@ -287,12 +322,6 @@
 				border: 1px solid var(--border);
 			}
 
-			.prices__image-wrap img {
-				width: 100%;
-				height: auto;
-			}
-
-			/* ── Contact ── */
 			.contact-intro {
 				color: var(--muted);
 				font-size: 0.95rem;
@@ -376,7 +405,6 @@
 				background: rgba(225, 48, 108, 0.08);
 			}
 
-			/* ── Developers notice ── */
 			.dev-notice {
 				margin: 0 1.25rem 1.5rem;
 				max-width: 480px;
@@ -406,7 +434,6 @@
 				font-weight: 500;
 			}
 
-			/* ── Footer ── */
 			footer {
 				text-align: center;
 				padding: 0 1.25rem 1.5rem;
@@ -414,7 +441,21 @@
 				font-size: 0.75rem;
 			}
 
-			/* ── Sticky mobile bar ── */
+			.footer-credit {
+				margin-top: 0.5rem;
+				font-size: 0.65rem;
+				opacity: 0.7;
+			}
+
+			.footer-credit a {
+				color: var(--muted);
+				transition: color 0.2s;
+			}
+
+			.footer-credit a:hover {
+				color: var(--tan);
+			}
+
 			.sticky-bar {
 				position: fixed;
 				bottom: 0;
@@ -462,7 +503,6 @@
 				height: 18px;
 			}
 
-			/* ── Desktop tweaks ── */
 			@media (min-width: 600px) {
 				body {
 					padding-bottom: 0;
@@ -518,13 +558,19 @@
 		</style>
 	</head>
 	<body>
+		<nav class="lang-switch" aria-label="Language">
+			<button type="button" data-lang="ka">KA</button>
+			<button type="button" data-lang="en">EN</button>
+			<button type="button" data-lang="ru">RU</button>
+		</nav>
+
 		<section class="hero">
-			<img class="hero__photo" src="barber.jpg" alt="Барбер Макс" />
+			<img class="hero__photo" src="barber.jpg" alt="" id="hero-alt" />
 			<div class="hero__overlay"></div>
 			<div class="hero__content">
-				<p class="hero__eyebrow">Личный барбер</p>
-				<h1 class="hero__title">Barber Max</h1>
-				<p class="hero__subtitle">Свяжитесь, чтобы записаться</p>
+				<p class="hero__eyebrow" data-i18n="hero.eyebrow"></p>
+				<h1 class="hero__title" data-i18n="hero.title"></h1>
+				<p class="hero__subtitle" data-i18n="hero.subtitle"></p>
 				<a href="tel:+995557775502" class="hero__cta">
 					<svg
 						viewBox="0 0 24 24"
@@ -536,7 +582,7 @@
 						<path
 							d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
 					</svg>
-					Записаться
+					<span data-i18n="hero.cta"></span>
 				</a>
 			</div>
 		</section>
@@ -544,7 +590,7 @@
 		<div class="layout">
 			<div class="layout__left">
 				<section class="section">
-					<p class="section__label">Расписание</p>
+					<p class="section__label" data-i18n="schedule.label"></p>
 					<div class="hours">
 						<div class="hours__icon">
 							<svg
@@ -559,58 +605,30 @@
 							</svg>
 						</div>
 						<div>
-							<p class="hours__label">Каждый день, кроме четверга</p>
-							<p class="hours__time">11:00 — 19:00</p>
+							<p class="hours__label" data-i18n="schedule.days"></p>
+							<p class="hours__time" data-i18n="schedule.time"></p>
 						</div>
 					</div>
 				</section>
 
 				<section class="section" id="prices">
-					<p class="section__label">Услуги</p>
-					<h2 class="section__title">Прайс-лист</h2>
+					<p class="section__label" data-i18n="services.label"></p>
+					<h2 class="section__title" data-i18n="services.title"></h2>
 					<div class="prices">
-						<div class="prices__banner">Прайс-лист</div>
-						<ul class="prices__list">
-							<li class="prices__item">
-								<span class="prices__name">Стрижка</span>
-								<span class="prices__dots"></span>
-								<span class="prices__price">70 лари</span>
-							</li>
-							<li class="prices__item">
-								<span class="prices__name">Оформление бороды</span>
-								<span class="prices__dots"></span>
-								<span class="prices__price">50 лари</span>
-							</li>
-							<li class="prices__item">
-								<span class="prices__name">Стрижка и борода</span>
-								<span class="prices__dots"></span>
-								<span class="prices__price">100 лари</span>
-							</li>
-							<li class="prices__item">
-								<span class="prices__name">Воск</span>
-								<span class="prices__dots"></span>
-								<span class="prices__price">20 лари</span>
-							</li>
-							<li class="prices__item">
-								<span class="prices__name">Коррекция бровей</span>
-								<span class="prices__dots"></span>
-								<span class="prices__price">30 лари</span>
-							</li>
-						</ul>
+						<div class="prices__banner" data-i18n="services.banner"></div>
+						<ul class="prices__list" id="prices-list"></ul>
 					</div>
 					<div class="prices__image-wrap">
-						<img src="pricelist.png" alt="Прайс-лист Barber Max" />
+						<img src="pricelist.png" alt="" id="pricelist-alt" />
 					</div>
 				</section>
 			</div>
 
 			<div class="layout__right">
 				<section class="section" id="contact">
-					<p class="section__label">Контакты</p>
-					<h2 class="section__title">Запись</h2>
-					<p class="contact-intro">
-						Позвоните или напишите — подберём удобное время
-					</p>
+					<p class="section__label" data-i18n="contact.label"></p>
+					<h2 class="section__title" data-i18n="contact.title"></h2>
+					<p class="contact-intro" data-i18n="contact.intro"></p>
 
 					<div class="phone-display">
 						<a href="tel:+995557775502">+995 557 77 55 02</a>
@@ -628,7 +646,7 @@
 								<path
 									d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
 							</svg>
-							Позвонить
+							<span data-i18n="contact.call"></span>
 						</a>
 
 						<a
@@ -640,7 +658,7 @@
 								<path
 									d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
 							</svg>
-							WhatsApp
+							<span data-i18n="contact.whatsapp"></span>
 						</a>
 
 						<a
@@ -652,25 +670,25 @@
 								<path
 									d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
 							</svg>
-							Instagram
+							<span data-i18n="contact.instagram"></span>
 						</a>
 					</div>
 				</section>
 
 				<footer>
-					<p>© 2026 Barber Max</p>
+					<p data-i18n="footer"></p>
+					<p class="footer-credit">
+						<a href="https://devstudio.ge" target="_blank" rel="noopener"
+							>made by devstudio.ge</a
+						>
+					</p>
 				</footer>
 			</div>
 		</div>
 
 		<aside class="dev-notice">
-			<span class="dev-notice__label">Для разработчиков</span>
-			<p>
-				У меня уже есть сайт — <strong>прошу не связываться</strong> с
-				предложениями по разработке. Не предлагайте улучшить этот сайт: я сделал
-				его именно для того, чтобы вы мне <strong>больше не звонили</strong>.
-				Клиентам на стрижку — <strong>добро пожаловать</strong>.
-			</p>
+			<span class="dev-notice__label" data-i18n="dev.label"></span>
+			<p data-i18n-html="dev.text"></p>
 		</aside>
 
 		<div class="sticky-bar">
@@ -685,7 +703,7 @@
 					<path
 						d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
 				</svg>
-				Позвонить
+				<span data-i18n="contact.call"></span>
 			</a>
 			<a
 				href="https://wa.me/995557775502"
@@ -696,8 +714,237 @@
 					<path
 						d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
 				</svg>
-				WhatsApp
+				<span data-i18n="contact.whatsapp"></span>
 			</a>
 		</div>
+
+		<script type="application/json" id="i18n-data">
+			{
+				"ru": {
+					"meta": {
+						"title": "Barber Max",
+						"description": "Barber Max — стрижка, борода и уход. Запись по телефону или WhatsApp."
+					},
+					"hero": {
+						"eyebrow": "Личный барбер",
+						"title": "Barber Max",
+						"subtitle": "Свяжитесь, чтобы записаться",
+						"cta": "Записаться"
+					},
+					"schedule": {
+						"label": "Расписание",
+						"days": "Каждый день, кроме четверга",
+						"time": "11:00 — 19:00"
+					},
+					"services": {
+						"label": "Услуги",
+						"title": "Прайс-лист",
+						"banner": "Прайс-лист"
+					},
+					"currency": "лари",
+					"prices": [
+						{ "name": "Стрижка", "amount": "70" },
+						{ "name": "Оформление бороды", "amount": "50" },
+						{ "name": "Стрижка и борода", "amount": "100" },
+						{ "name": "Воск", "amount": "20" },
+						{ "name": "Коррекция бровей", "amount": "30" }
+					],
+					"contact": {
+						"label": "Контакты",
+						"title": "Запись",
+						"intro": "Позвоните или напишите — подберём удобное время",
+						"call": "Позвонить",
+						"whatsapp": "WhatsApp",
+						"instagram": "Instagram"
+					},
+					"dev": {
+						"label": "Для разработчиков",
+						"text": "У меня уже есть сайт — <strong>прошу не связываться</strong> с предложениями по разработке. Не предлагайте улучшить этот сайт: я сделал его именно для того, чтобы вы мне <strong>больше не звонили</strong>. Клиентам на стрижку — <strong>добро пожаловать</strong>."
+					},
+					"footer": "© 2026 Barber Max",
+					"alt": {
+						"hero": "Барбер Макс",
+						"pricelist": "Прайс-лист Barber Max"
+					}
+				},
+				"ka": {
+					"meta": {
+						"title": "Barber Max",
+						"description": "Barber Max — თმის შეჭრა, ულვია და მოვლა. ჩაწერა ტელეფონით ან WhatsApp-ით."
+					},
+					"hero": {
+						"eyebrow": "პირადი ბარბერი",
+						"title": "Barber Max",
+						"subtitle": "დაგვიკავშირდით ჩაწერისთვის",
+						"cta": "ჩაწერა"
+					},
+					"schedule": {
+						"label": "განრიგი",
+						"days": "ყოველ დღე, გარდა ხუთშაბათისა",
+						"time": "11:00 — 19:00"
+					},
+					"services": {
+						"label": "სერვისები",
+						"title": "ფასების სია",
+						"banner": "ფასების სია"
+					},
+					"currency": "ლარი",
+					"prices": [
+						{ "name": "თმის შეჭრა", "amount": "70" },
+						{ "name": "წვერის მოვლა", "amount": "50" },
+						{ "name": "თმა და წვერი", "amount": "100" },
+						{ "name": "ვაქსი", "amount": "20" },
+						{ "name": "წარბების კორექცია", "amount": "30" }
+					],
+					"contact": {
+						"label": "კონტაქტი",
+						"title": "ჩაწერა",
+						"intro": "დარეკეთ ან მოგვწერეთ — შევარჩევთ მოსახერხებელ დროს",
+						"call": "დარეკვა",
+						"whatsapp": "WhatsApp",
+						"instagram": "Instagram"
+					},
+					"dev": {
+						"label": "დეველოპერებისთვის",
+						"text": "ჩემი საიტი უკვე არსებობს — <strong>გთხოვთ არ დამიკავშირდეთ</strong> გაკეტების შეთავაზებებით. არ შემომთავაზოთ ამ საიტის გაუმჯობესება: ის იმისთვის გავაკეთე, რომ <strong>აღარ დამირეკოთ</strong>. შეჭრის გამო — <strong>მობრძანდით</strong>."
+					},
+					"footer": "© 2026 Barber Max",
+					"alt": {
+						"hero": "ბარბერი მაქსი",
+						"pricelist": "Barber Max ფასების სია"
+					}
+				},
+				"en": {
+					"meta": {
+						"title": "Barber Max",
+						"description": "Barber Max — haircuts, beard trim & grooming. Book by phone or WhatsApp."
+					},
+					"hero": {
+						"eyebrow": "Personal barber",
+						"title": "Barber Max",
+						"subtitle": "Get in touch to book an appointment",
+						"cta": "Book now"
+					},
+					"schedule": {
+						"label": "Schedule",
+						"days": "Every day except Thursday",
+						"time": "11:00 — 19:00"
+					},
+					"services": {
+						"label": "Services",
+						"title": "Price list",
+						"banner": "Price list"
+					},
+					"currency": "GEL",
+					"prices": [
+						{ "name": "Haircut", "amount": "70" },
+						{ "name": "Beard trimming", "amount": "50" },
+						{ "name": "Hair and beard", "amount": "100" },
+						{ "name": "Wax", "amount": "20" },
+						{ "name": "Eyebrow correction", "amount": "30" }
+					],
+					"contact": {
+						"label": "Contact",
+						"title": "Booking",
+						"intro": "Call or message — we'll find a convenient time",
+						"call": "Call",
+						"whatsapp": "WhatsApp",
+						"instagram": "Instagram"
+					},
+					"dev": {
+						"label": "For developers",
+						"text": "I already have a website — <strong>please don't contact me</strong> with development offers. Don't offer to improve this site: I made it so you would <strong>stop calling me</strong>. Clients for a haircut — <strong>welcome</strong>."
+					},
+					"footer": "© 2026 Barber Max",
+					"alt": {
+						"hero": "Barber Max",
+						"pricelist": "Barber Max price list"
+					}
+				}
+			}
+		</script>
+
+		<script>
+			const i18n = JSON.parse(document.getElementById("i18n-data").textContent);
+			const LANG_KEY = "barber-max-lang";
+			const LANGS = ["ka", "en", "ru"];
+
+			function get(obj, path) {
+				return path.split(".").reduce((o, k) => o?.[k], obj);
+			}
+
+			function mapLangTag(tag) {
+				const code = (tag || "").toLowerCase().split("-")[0];
+				if (code === "ka") return "ka";
+				if (code === "en") return "en";
+				if (code === "ru") return "ru";
+				return null;
+			}
+
+			function detectLang() {
+				const saved = localStorage.getItem(LANG_KEY);
+				if (saved && LANGS.includes(saved)) return saved;
+
+				const preferred = navigator.languages?.length
+					? navigator.languages
+					: [navigator.language || "ka"];
+
+				for (const tag of preferred) {
+					const mapped = mapLangTag(tag);
+					if (mapped) return mapped;
+				}
+
+				return "ka";
+			}
+
+			function renderPrices(t) {
+				const list = document.getElementById("prices-list");
+				list.innerHTML = t.prices
+					.map(
+						(p) => `
+					<li class="prices__item">
+						<span class="prices__name">${p.name}</span>
+						<span class="prices__dots"></span>
+						<span class="prices__price">${p.amount} ${t.currency}</span>
+					</li>`,
+					)
+					.join("");
+			}
+
+			function setLang(lang) {
+				const t = i18n[lang];
+				if (!t) return;
+
+				document.documentElement.lang = lang;
+				document.title = t.meta.title;
+				document.getElementById("meta-description").content =
+					t.meta.description;
+
+				document.querySelectorAll("[data-i18n]").forEach((el) => {
+					el.textContent = get(t, el.dataset.i18n);
+				});
+
+				document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+					el.innerHTML = get(t, el.dataset.i18nHtml);
+				});
+
+				document.getElementById("hero-alt").alt = t.alt.hero;
+				document.getElementById("pricelist-alt").alt = t.alt.pricelist;
+
+				renderPrices(t);
+
+				document.querySelectorAll(".lang-switch button").forEach((btn) => {
+					btn.classList.toggle("is-active", btn.dataset.lang === lang);
+				});
+
+				localStorage.setItem(LANG_KEY, lang);
+			}
+
+			document.querySelectorAll(".lang-switch button").forEach((btn) => {
+				btn.addEventListener("click", () => setLang(btn.dataset.lang));
+			});
+
+			setLang(detectLang());
+		</script>
 	</body>
 </html>
