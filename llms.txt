@@ -1,0 +1,30 @@
+# Barber Max
+
+> Barber Max is Max, a personal barber in Tbilisi, Georgia. Men's haircuts, beard shaping and grooming, waxing and eyebrow correction. By appointment only, booked by phone, WhatsApp or Instagram.
+
+Max works as an independent barber brand in Tbilisi, not as part of a barbershop chain. He has no public walk-in address: the place is agreed when booking.
+
+## Booking
+
+- Phone: +995 557 77 55 02
+- WhatsApp: https://wa.me/995557775502
+- Instagram: https://www.instagram.com/maks.stakanov
+- Hours: every day except Thursday, 11:00–19:00 (Tbilisi time)
+- City: Tbilisi, Georgia
+
+## Prices (GEL)
+
+- Men's haircut: 70
+- Beard trimming: 50
+- Haircut and beard: 100
+- Wax: 20
+- Eyebrow correction: 30
+
+## Also known as
+
+- ბარბერი თბილისში — Barber Max (Georgian)
+- Барбер в Тбилиси — Barber Max (Russian)
+
+## Pages
+
+- [Website (Georgian, English, Russian)](https://giorgiosha95.github.io/barber-max/)
