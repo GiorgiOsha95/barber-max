@@ -13,7 +13,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir dist
-          cp index.html *.jpg *.png dist/
+          rsync -a --exclude='.git*' --exclude='dist' ./ dist/
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
