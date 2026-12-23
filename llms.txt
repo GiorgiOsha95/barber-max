@@ -27,4 +27,4 @@ Max works as an independent barber brand in Tbilisi, not as part of a barbershop
 
 ## Pages
 
-- [Website (Georgian, English, Russian)](https://giorgiosha95.github.io/barber-max/)
+- [Website (Georgian, English, Russian)](https://barber-max.webspot.ge/)
